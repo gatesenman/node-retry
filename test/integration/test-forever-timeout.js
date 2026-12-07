@@ -36,7 +36,8 @@ function checkDelays(operation, expectedDelays) {
   if (mode !== undefined) {
     options.consistentOperationTimeouts = mode;
   }
-  var expectedDelays = mode === true ? [1, 2, 2, 2] : [1, 2, [2], [2]];
+  // Forever retries reuse the last timeout as a number (not a one-element array).
+  var expectedDelays = [1, 2, 2, 2];
   checkDelays(new RetryOperation([1, 2], options), expectedDelays);
 
   options.retries = 2;
@@ -46,5 +47,5 @@ function checkDelays(operation, expectedDelays) {
 });
 
 (function testLegacyBooleanForeverSignature() {
-  checkDelays(new RetryOperation([1, 2], true), [1, 2, [2], [2]]);
+  checkDelays(new RetryOperation([1, 2], true), [1, 2, 2, 2]);
 })();
